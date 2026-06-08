@@ -3,6 +3,19 @@
 @tailwind utilities;
 
 :root {
+  /* Mario Bros inspired palette */
+  --mario-red: #DC2626;
+  --mario-red-dark: #B91C1C;
+  --mario-green: #22C55E;
+  --mario-green-dark: #16A34A;
+  --mario-brown: #92400E;
+  --mario-brown-light: #D97706;
+  --coin-gold: #FACC15;
+  --coin-gold-dark: #EAB308;
+  --sky-blue: #0EA5E9;
+  --sky-light: #7DD3FC;
+  --sky-lighter: #BAE6FD;
+  /* Legacy colors */
   --primary-dark: #35374B;
   --primary-medium: #344955;
   --primary-light: #50727B;
@@ -15,100 +28,806 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 50%, #E5E7EB 100%);
+  font-family: 'VT323', monospace;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ========================
+   COLORFUL SKY BACKGROUNDS
+   ======================== */
+
+/* Rainbow gradient sky background */
+.sky-bg {
+  background: linear-gradient(
+    180deg,
+    #FF6B6B 0%,
+    #FFE66D 15%,
+    #4ECDC4 30%,
+    #45B7D1 45%,
+    #96CEB4 60%,
+    #7C3AED 75%,
+    #EC4899 90%,
+    #F472B6 100%
+  );
+  background-size: 100% 200%;
+  animation: rainbowShift 15s ease-in-out infinite;
+  min-height: 100vh;
+}
+
+@keyframes rainbowShift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+/* Rainbow card gradient */
+.rainbow-border {
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.rainbow-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 4px;
+  background: linear-gradient(135deg, #FF6B6B, #FFE66D, #4ECDC4, #45B7D1, #96CEB4, #7C3AED, #EC4899);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rainbowRotate 3s linear infinite;
+}
+
+@keyframes rainbowRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Colorful animated background */
+.colorful-bg {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Starry night background */
+.starry-bg {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.starry-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #FFE66D, transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, #EC4899, transparent),
+    radial-gradient(1px 1px at 160px 20px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 60px, #4ECDC4, transparent),
+    radial-gradient(1px 1px at 250px 90px, #FFE66D, transparent),
+    radial-gradient(2px 2px at 300px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 350px 70px, #EC4899, transparent),
+    radial-gradient(2px 2px at 400px 50px, #4ECDC4, transparent);
+  background-repeat: repeat;
+  animation: twinkle 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Cloud decorations */
+.clouds-bg {
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.clouds-bg::before,
+.clouds-bg::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 100px;
+  background:
+    radial-gradient(ellipse 80px 50px at 10% 50%, rgba(255,255,255,0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 120px 70px at 30% 40%, rgba(255,255,255,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 100px 60px at 50% 55%, rgba(255,255,255,0.7) 0%, transparent 70%),
+    radial-gradient(ellipse 80px 50px at 70% 45%, rgba(255,255,255,0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 120px 70px at 90% 50%, rgba(255,255,255,0.8) 0%, transparent 70%);
+  animation: cloudMove 30s linear infinite;
+  pointer-events: none;
+}
+
+.clouds-bg::after {
+  top: 20px;
+  opacity: 0.6;
+  animation-delay: -15s;
+  animation-direction: reverse;
+}
+
+@keyframes cloudMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ========================
+   PIXEL ART UTILITIES
+   ======================== */
+
+/* Rainbow Gradient Card */
+.rainbow-card {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 25%, #4ECDC4 50%, #45B7D1 75%, #EC4899 100%);
+  background-size: 200% 200%;
+  animation: rainbowShift 5s ease infinite;
+  border-radius: 16px;
   position: relative;
 }
 
-body::before {
+.rainbow-card-inner {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  margin: 4px;
+}
+
+/* Colorful Glass Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+}
+
+.glass-card-rainbow {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 230, 109, 0.3), rgba(78, 205, 196, 0.3), rgba(69, 183, 209, 0.3));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+}
+
+/* Vibrant Pixel Card */
+.pixel-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+  backdrop-filter: blur(12px);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.15),
+    0 0 0 4px #1F2937,
+    4px 4px 0 0 #1F2937;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pixel-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.2),
+    0 0 0 4px #DC2626,
+    4px 4px 0 0 #DC2626;
+}
+
+/* Rainbow Border Card */
+.pixel-card-rainbow {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.pixel-card-rainbow::before {
   content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(120, 160, 131, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(80, 114, 123, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(53, 55, 75, 0.05) 0%, transparent 50%);
-  pointer-events: none;
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4, #45B7D1, #EC4899, #FF6B6B);
+  background-size: 200% 100%;
+  animation: rainbowSlide 3s linear infinite;
   z-index: -1;
 }
 
-.bg-primary-dark {
-  background-color: var(--primary-dark);
+@keyframes rainbowSlide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
-.bg-primary-medium {
-  background-color: var(--primary-medium);
+/* Brick Card */
+.pixel-card-brick {
+  background:
+    linear-gradient(180deg, #F59E0B 0%, #D97706 12px, rgba(255,255,255,0.95) 12px),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 14px,
+      #92400E 14px,
+      #92400E 16px
+    );
+  border: 4px solid #1F2937;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 0 #1F2937;
 }
 
-.bg-primary-light {
-  background-color: var(--primary-light);
+/* Question Block Card */
+.pixel-card-question {
+  background: linear-gradient(135deg, #F59E0B 0%, #EAB308 30%, #FDE68A 70%, #FEF3C7 100%);
+  border: 4px solid #1F2937;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 0 #1F2937;
+  position: relative;
+  overflow: hidden;
 }
 
-.bg-success {
-  background-color: var(--success);
+.pixel-card-question::before {
+  content: '?';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 48px;
+  color: rgba(0,0,0,0.1);
+  pointer-events: none;
 }
 
-.bg-warning {
-  background-color: var(--warning);
+/* ========================
+   PIXEL BUTTONS
+   ======================== */
+
+.pixel-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 14px 20px;
+  color: white;
+  background: linear-gradient(180deg, #EF4444 0%, #DC2626 50%, #B91C1C 100%);
+  border: none;
+  border-radius: 8px;
+  box-shadow:
+    0 6px 0 0 #7F1D1D,
+    0 8px 10px rgba(0,0,0,0.3);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
 }
 
-.bg-danger {
-  background-color: var(--danger);
+.pixel-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: 0.5s;
 }
 
-.bg-background {
-  background-color: var(--background);
+.pixel-btn:hover::before {
+  left: 100%;
 }
 
-.text-primary-dark {
-  color: var(--primary-dark);
+.pixel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 0 #7F1D1D,
+    0 12px 15px rgba(0,0,0,0.3);
 }
 
-.text-primary-medium {
-  color: var(--primary-medium);
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 0 #7F1D1D,
+    0 4px 5px rgba(0,0,0,0.3);
 }
 
-.text-primary-light {
-  color: var(--primary-light);
+.pixel-btn-green {
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 50%, #16A34A 100%);
+  box-shadow:
+    0 6px 0 0 #14532D,
+    0 8px 10px rgba(0,0,0,0.3);
 }
 
-.text-text-primary {
-  color: var(--text-primary);
+.pixel-btn-green:hover {
+  box-shadow:
+    0 8px 0 0 #14532D,
+    0 12px 15px rgba(0,0,0,0.3);
 }
 
-.text-text-secondary {
-  color: var(--text-secondary);
+.pixel-btn-green:active {
+  box-shadow:
+    0 2px 0 0 #14532D,
+    0 4px 5px rgba(0,0,0,0.3);
 }
 
-.text-danger {
-  color: var(--danger);
+.pixel-btn-gold {
+  background: linear-gradient(180deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+  color: #1F2937;
+  box-shadow:
+    0 6px 0 0 #854D0E,
+    0 8px 10px rgba(0,0,0,0.3);
+}
+
+.pixel-btn-rainbow {
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4, #45B7D1, #EC4899);
+  background-size: 200% 100%;
+  animation: rainbowBtn 2s linear infinite;
+  box-shadow:
+    0 6px 0 0 #7C3AED,
+    0 8px 10px rgba(0,0,0,0.3);
+}
+
+@keyframes rainbowBtn {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ========================
+   PIXEL INPUTS
+   ======================== */
+
+.pixel-input {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.95);
+  border: 4px solid #1F2937;
+  border-radius: 8px;
+  box-shadow:
+    inset 4px 4px 0 0 #E5E7EB,
+    0 4px 0 0 #1F2937;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.pixel-input:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow:
+    inset 4px 4px 0 0 #DBEAFE,
+    0 0 0 4px #93C5FD,
+    0 4px 0 0 #1F2937;
+}
+
+.pixel-input::placeholder {
+  color: #9CA3AF;
+}
+
+/* ========================
+   PIXEL TYPOGRAPHY
+   ======================== */
+
+.pixel-heading {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: #DC2626;
+  text-shadow:
+    2px 2px 0 #FCA5A5,
+    4px 4px 0 rgba(0,0,0,0.1);
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+.pixel-heading-rainbow {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4, #45B7D1, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+}
+
+.pixel-text {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #1F2937;
+  line-height: 1.4;
+}
+
+/* ========================
+   DECORATIVE ELEMENTS
+   ======================== */
+
+/* Animated Coin */
+.coin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+  border: 3px solid #1F2937;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 0 #1F2937;
+  animation: coinBounce 1s ease-in-out infinite;
+}
+
+@keyframes coinBounce {
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50% { transform: translateY(-3px) rotateY(180deg); }
+}
+
+.coin-spin {
+  animation: coinSpin 1s linear infinite;
+}
+
+@keyframes coinSpin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* Floating animation */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(2deg); }
+  75% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+/* Bounce animation */
+.animate-bounce-slow {
+  animation: bounceSlow 2s ease-in-out infinite;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Pulse glow */
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(250, 204, 21, 0.5),
+                0 0 20px rgba(250, 204, 21, 0.3),
+                0 0 30px rgba(250, 204, 21, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.8),
+                0 0 30px rgba(250, 204, 21, 0.5),
+                0 0 50px rgba(250, 204, 21, 0.3);
+  }
+}
+
+/* Sparkle effect */
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+/* Shake animation */
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Page background */
+.page-background {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 4px solid #1F2937;
+  box-shadow: 6px 6px 0 0 #1F2937;
+}
+
+/* Colorful page background */
+.page-background-rainbow {
+  background: linear-gradient(135deg, rgba(255,107,107,0.1) 0%, rgba(255,230,109,0.1) 25%, rgba(78,205,196,0.1) 50%, rgba(69,183,209,0.1) 75%, rgba(236,72,153,0.1) 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 4px solid #1F2937;
+  box-shadow: 6px 6px 0 0 #1F2937;
+}
+
+/* Safe area for mobile */
+.pb-safe {
+  padding-bottom: max(80px, env(safe-area-inset-bottom, 20px) + 80px);
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================
+   GRADIENT TEXT
+   ======================== */
+
+.gradient-text {
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4, #45B7D1, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================
+   INTERACTIVE HOVER EFFECTS
+   ======================== */
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
 }
 
 /* Background Enhancements */
-.bg-white {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.bg-primary-dark { background-color: var(--primary-dark); }
+.bg-primary-medium { background-color: var(--primary-medium); }
+.bg-primary-light { background-color: var(--primary-light); }
+.bg-success { background-color: var(--success); }
+.bg-warning { background-color: var(--warning); }
+.bg-danger { background-color: var(--danger); }
+.bg-background { background-color: var(--background); }
+
+.text-primary-dark { color: var(--primary-dark); }
+.text-primary-medium { color: var(--primary-medium); }
+.text-primary-light { color: var(--primary-light); }
+.text-text-primary { color: var(--text-primary); }
+.text-text-secondary { color: var(--text-secondary); }
+.text-danger { color: var(--danger); }
+
+/* ========================
+   MARIO BROS BACKGROUND DECORATIONS
+   ======================== */
+
+/* Mario Sky Background with decorations */
+.mario-bg {
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 50%, #E0F7FA 100%);
+  position: relative;
+  overflow: hidden;
 }
 
-.shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 
-              0 0 0 1px rgba(255, 255, 255, 0.05);
+/* Mario Pipe (Decoration) */
+.mario-pipe {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.shadow-lg {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 
-              0 0 0 1px rgba(255, 255, 255, 0.1);
+.mario-pipe::before {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 20px;
+  background: linear-gradient(180deg, #22C55E 0%, #16A34A 40%, #15803D 100%);
+  border: 4px solid #1F2937;
+  border-radius: 8px;
+  top: -10px;
+  left: -10%;
 }
 
-/* Page specific backgrounds */
-.page-background {
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(20px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+.mario-pipe::after {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(90deg, #22C55E 0%, #4ADE80 20%, #22C55E 40%, #16A34A 60%, #22C55E 80%, #16A34A 100%);
+  border: 4px solid #1F2937;
+  border-radius: 8px;
+  top: 0;
+  left: 10%;
+}
+
+/* Brick Block (Decoration) */
+.mario-brick {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background:
+    linear-gradient(to right, #92400E 2px, transparent 2px),
+    linear-gradient(to bottom, #92400E 2px, transparent 2px),
+    linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  border: 3px solid #1F2937;
+  box-shadow: 3px 3px 0 0 #1F2937;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Question Block (Decoration) */
+.mario-question {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 20%, #FDE68A 20%, #FDE68A 100%);
+  border: 4px solid #1F2937;
+  box-shadow: 3px 3px 0 0 #1F2937;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mario-question::before {
+  content: '?';
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  color: #92400E;
+  animation: questionPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes questionPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* Coin Block (Decoration) */
+.mario-coin {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+  border: 3px solid #1F2937;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 0 #1F2937;
+  pointer-events: none;
+  z-index: 0;
+  animation: coinSpin 2s linear infinite;
+}
+
+@keyframes coinSpin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* Ground/Grass (Decoration) */
+.mario-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background:
+    linear-gradient(180deg, #22C55E 0%, #16A34A 40px, #92400E 40px, #78350F 100%);
+  border-top: 6px solid #1F2937;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cloud (Decoration) */
+.mario-cloud {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* Bush (Decoration) */
+.mario-bush {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Mountain/Hill (Decoration) */
+.mario-hill {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Star (Decoration) */
+.mario-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Background container for all pages */
+.mario-bg-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+.mario-bg-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    /* Clouds */
+    radial-gradient(ellipse 80px 50px at 5% 10%, rgba(255,255,255,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 100px 60px at 25% 15%, rgba(255,255,255,0.7) 0%, transparent 70%),
+    radial-gradient(ellipse 60px 40px at 45% 8%, rgba(255,255,255,0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 90px 55px at 70% 12%, rgba(255,255,255,0.75) 0%, transparent 70%),
+    radial-gradient(ellipse 70px 45px at 90% 18%, rgba(255,255,255,0.8) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: cloudDrift 60s linear infinite;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-200px); }
+}
+
+/* Brick wall pattern for background */
+.mario-brick-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(to right, #92400E 2px, transparent 2px),
+    linear-gradient(to bottom, #92400E 2px, transparent 2px),
+    linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}
+
+/* Animated pipe */
+.mario-pipe-animated {
+  animation: pipeFloat 4s ease-in-out infinite;
+}
+
+@keyframes pipeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
